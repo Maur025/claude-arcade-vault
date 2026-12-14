@@ -1,6 +1,6 @@
 # SPEC 02 — Home page
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-14
 > **Objetivo:** Añadir en `/` la página de inicio de `references/templates/home-about/`, solo en su parte visual y con datos de ejemplo.
