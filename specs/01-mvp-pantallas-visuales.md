@@ -1,6 +1,6 @@
 # SPEC 01 — MVP visual de las pantallas de Arcade Vault
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** —
 > **Fecha:** 2026-12-14
 > **Objetivo:** Portar a rutas de Next.js todas las pantallas de `references/templates/`, solo en su parte visual y con datos de ejemplo.
@@ -124,50 +124,50 @@ Cada paso termina con `pnpm lint` y `pnpm build` sin errores.
 
 **Generales**
 
-- [ ] `pnpm lint` y `pnpm build` terminan sin errores.
-- [ ] Ninguna pantalla muestra errores ni avisos de hidratación en la consola.
-- [ ] Cada pantalla coincide visualmente con `references/templates/Arcade Vault.html` en escritorio y a 375 px de ancho.
-- [ ] No hay usos de `localStorage`, `sessionStorage` ni cookies en el código.
+- [x] `pnpm lint` y `pnpm build` terminan sin errores.
+- [x] Ninguna pantalla muestra errores ni avisos de hidratación en la consola.
+- [x] Cada pantalla coincide visualmente con `references/templates/Arcade Vault.html` en escritorio y a 375 px de ancho.
+- [x] No hay usos de `localStorage`, `sessionStorage` ni cookies en el código.
 
 **Navegación**
 
-- [ ] `/` redirige a `/games`.
-- [ ] «Biblioteca» aparece activo en `/games`, `/games/[id]` y `/games/[id]/play`.
-- [ ] «Salón de la Fama» aparece activo en `/hall-of-fame`.
-- [ ] El botón atrás del navegador vuelve a la pantalla anterior.
-- [ ] En móvil, el menú se cierra al elegir un enlace o al pulsar el fondo.
-- [ ] El `Nav` muestra siempre «Iniciar Sesión» y lleva a `/auth`.
+- [x] `/` redirige a `/games`.
+- [x] «Biblioteca» aparece activo en `/games`, `/games/[id]` y `/games/[id]/play`.
+- [x] «Salón de la Fama» aparece activo en `/hall-of-fame`.
+- [x] El botón atrás del navegador vuelve a la pantalla anterior.
+- [x] En móvil, el menú se cierra al elegir un enlace o al pulsar el fondo.
+- [x] El `Nav` muestra siempre «Iniciar Sesión» y lleva a `/auth`.
 
 **Biblioteca**
 
-- [ ] Se ven 8 tarjetas sin filtros.
-- [ ] El chip «PUZZLE» deja solo «CAÍDA».
-- [ ] Buscar «ro» deja solo «ROCAS».
-- [ ] Buscar «zzz» muestra «NO HAY RESULTADOS».
-- [ ] La tarjeta y el botón «JUGAR» llevan a `/games/[id]`.
+- [x] Se ven 8 tarjetas sin filtros.
+- [x] El chip «PUZZLE» deja solo «CAÍDA».
+- [x] Buscar «ro» deja solo «ROCAS».
+- [x] Buscar «zzz» muestra «NO HAY RESULTADOS».
+- [x] La tarjeta y el botón «JUGAR» llevan a `/games/[id]`.
 
 **Detalle**
 
-- [ ] Muestra portada, etiquetas, descripción, estadísticas y 10 puntuaciones.
-- [ ] «JUGAR AHORA» lleva a `/games/[id]/play` y «VOLVER AL VAULT» a `/games`.
-- [ ] `/games/not-found` muestra la página 404.
+- [x] Muestra portada, etiquetas, descripción, estadísticas y 10 puntuaciones.
+- [x] «JUGAR AHORA» lleva a `/games/[id]/play` y «VOLVER AL VAULT» a `/games`.
+- [x] `/games/not-found` muestra la página 404.
 
 **Reproductor**
 
-- [ ] La puntuación sube sola y «PAUSA» la detiene y muestra «EN PAUSA».
-- [ ] «REANUDAR» continúa desde la misma puntuación.
-- [ ] «FIN» abre el modal con la puntuación final.
-- [ ] «GUARDAR PUNTUACIÓN» muestra «PUNTUACIÓN GUARDADA» y no guarda nada.
-- [ ] «JUGAR DE NUEVO» reinicia puntuación, vidas y nivel.
-- [ ] Salir y volver a entrar desde el Detalle muestra una partida nueva, sin modal.
+- [x] La puntuación sube sola y «PAUSA» la detiene y muestra «EN PAUSA».
+- [x] «REANUDAR» continúa desde la misma puntuación.
+- [x] «FIN» abre el modal con la puntuación final.
+- [x] «GUARDAR PUNTUACIÓN» muestra «PUNTUACIÓN GUARDADA» y no guarda nada.
+- [x] «JUGAR DE NUEVO» reinicia puntuación, vidas y nivel.
+- [x] Salir y volver a entrar desde el Detalle muestra una partida nueva, sin modal.
 
 **Acceso y Salón de la Fama**
 
-- [ ] La pestaña «CREAR CUENTA» añade el campo de correo.
-- [ ] «ENTRAR AL VAULT», «CREAR Y JUGAR» y «JUGAR COMO INVITADO» llevan a `/games` sin validar nada.
-- [ ] «GOOGLE» y «GITHUB» no hacen nada.
-- [ ] El Salón de la Fama muestra podio y 12 filas, y cambian al elegir otro juego.
-- [ ] No aparece la fila «TU MEJOR MARCA».
+- [x] La pestaña «CREAR CUENTA» añade el campo de correo.
+- [x] «ENTRAR AL VAULT», «CREAR Y JUGAR» y «JUGAR COMO INVITADO» llevan a `/games` sin validar nada.
+- [x] «GOOGLE» y «GITHUB» no hacen nada.
+- [x] El Salón de la Fama muestra podio y 12 filas, y cambian al elegir otro juego.
+- [x] No aparece la fila «TU MEJOR MARCA».
 
 ---
 
