@@ -1,14 +1,40 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { GAMES, seededScores } from "@/lib/games";
 
 export function generateStaticParams() {
   return GAMES.map(({ id }) => ({ id }));
 }
 
-export default async function GameDetailPage({
+export default function GameDetailPage({ params }: PageProps<"/games/[id]">) {
+  return (
+    <Suspense fallback={<GameDetailFallback />}>
+      <GameDetail params={params} />
+    </Suspense>
+  );
+}
+
+function GameDetailFallback() {
+  return (
+    <div className="av-detail" aria-busy="true">
+      <div className="detail-cover">
+        <div className="crt-content">
+          <span className="spinner" role="status" aria-label="Cargando juego" />
+        </div>
+      </div>
+      <aside>
+        <div className="leaderboard">
+          <h3>MEJORES PUNTUACIONES</h3>
+        </div>
+      </aside>
+    </div>
+  );
+}
+
+async function GameDetail({
   params,
-}: PageProps<"/games/[id]">) {
+}: Pick<PageProps<"/games/[id]">, "params">) {
   const { id } = await params;
   const game = GAMES.find((g) => g.id === id);
   if (!game) notFound();
