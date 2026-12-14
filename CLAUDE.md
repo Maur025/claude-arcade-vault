@@ -10,21 +10,9 @@ Arcade Vault es una plataforma para jugar online y competir por la mayor cantida
 
 El proyecto sigue Spec Driven Design con `/spec` y `/spec-impl`, siguiendo las prácticas de https://github.com/Klerith/fernando-skills. Esas skills se instalan con `npx skills@latest add Klerith/fernando-skills`.
 
-## Comandos
+## Skills
 
-Usar `pnpm` (fijado en `packageManager`).
-
-```bash
-pnpm dev                                        # servidor de desarrollo
-pnpm build                                      # build de producción
-pnpm start                                      # servir el build
-pnpm lint                                       # ESLint; para un archivo: pnpm lint app/page.tsx
-pnpm exec next typegen && pnpm exec tsc --noEmit  # type-check
-```
-
-`next typegen` genera los tipos globales de rutas (como `LayoutProps<"/">`), que `tsc` necesita.
-
-No hay framework de tests configurado.
+Usa siempre /frontend-design para diseñar interfaces de usuario.
 
 ## Arquitectura
 
@@ -37,4 +25,4 @@ Next.js 16 (App Router, en `app/`), React 19 y Tailwind CSS 4. El alias `@/*` ap
 - `partialPrefetching: true`: los links precargan solo el App Shell de cada ruta; para precargar además el contenido que depende de la URL se usa `<Link prefetch={true}>`.
 - Tailwind se procesa con el loader `@tailwindcss/turbopack` definido en `turbopack.rules`. No hay configuración de PostCSS, así que el proyecto depende de Turbopack.
 
-Los tokens del tema se definen en `app/globals.css` con `@theme inline` (no hay `tailwind.config`); el modo oscuro sigue `prefers-color-scheme`.
+Los tokens del tema se definen en `app/globals.css` con `@theme inline` (no hay `tailwind.config`). El tema es solo oscuro y porta `references/templates/styles.css`; no se importa el preflight de Tailwind.
