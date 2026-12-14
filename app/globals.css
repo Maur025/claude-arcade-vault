@@ -241,6 +241,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    text-align: center;
     gap: 10px;
     padding: 12px 20px;
     font-family: var(--pixel);
