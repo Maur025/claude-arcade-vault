@@ -9,19 +9,23 @@ export function Nav() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
+  // Con "/" solo cuenta la coincidencia exacta: ningún pathname empieza por "//".
   const activeClass = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`) ? "active" : "";
 
   return (
     <>
       <nav className="av-nav">
-        <Link href="/games" className="logo" onClick={close}>
+        <Link href="/" className="logo" onClick={close}>
           <div className="logo-mark" />
           <div className="logo-text neon-cyan">
             ARCADE <span className="neon-magenta">VAULT</span>
           </div>
         </Link>
         <div className="links">
+          <Link href="/" className={activeClass("/")}>
+            Inicio
+          </Link>
           <Link href="/games" className={activeClass("/games")}>
             Biblioteca
           </Link>
@@ -58,6 +62,9 @@ export function Nav() {
         >
           MENÚ
         </div>
+        <Link href="/" className={activeClass("/")} onClick={close}>
+          Inicio
+        </Link>
         <Link href="/games" className={activeClass("/games")} onClick={close}>
           Biblioteca
         </Link>
