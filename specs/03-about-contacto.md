@@ -1,6 +1,6 @@
 # SPEC 03 — Página «Acerca de» y contacto
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-14
 > **Objetivo:** Añadir en `/about` la página «Acerca de» de `references/templates/home-about/`, con un formulario de contacto que envía un correo al equipo mediante Resend.
@@ -135,39 +135,39 @@ Cada paso termina con `pnpm lint` y `pnpm build` sin errores.
 
 **Generales**
 
-- [ ] `pnpm lint` y `pnpm build` terminan sin errores, también sin las variables de entorno definidas.
-- [ ] La consola no muestra errores ni avisos de hidratación en `/about`.
-- [ ] `/about` coincide visualmente con «Acerca de» de `arcade-vault-standalone.html` en escritorio y a 375 px de ancho, antes de enviar.
+- [x] `pnpm lint` y `pnpm build` terminan sin errores, también sin las variables de entorno definidas.
+- [x] La consola no muestra errores ni avisos de hidratación en `/about`.
+- [x] `/about` coincide visualmente con «Acerca de» de `arcade-vault-standalone.html` en escritorio y a 375 px de ancho, antes de enviar.
 
 **Página y navegación**
 
-- [ ] Se ven la presentación, 3 destacados, el separador con 24 píxeles, 3 avisos de contacto y el formulario.
-- [ ] Las secciones con la clase `reveal` aparecen al hacer scroll y no quedan invisibles tras ir a otra ruta y volver.
-- [ ] «Sobre Nosotros» aparece en el `Nav` y en el menú móvil, y está activo en `/about`.
+- [x] Se ven la presentación, 3 destacados, el separador con 24 píxeles, 3 avisos de contacto y el formulario.
+- [x] Las secciones con la clase `reveal` aparecen al hacer scroll y no quedan invisibles tras ir a otra ruta y volver.
+- [x] «Sobre Nosotros» aparece en el `Nav` y en el menú móvil, y está activo en `/about`.
 
 **Formulario**
 
-- [ ] Con un campo vacío o solo con espacios, el formulario se sacude y no hace ninguna petición.
-- [ ] Con un correo mal formado, no se hace ninguna petición.
-- [ ] Los campos no admiten más caracteres que su límite.
-- [ ] Mientras se envía, el botón está deshabilitado y muestra «ENVIANDO…».
-- [ ] Un doble clic produce una sola petición.
-- [ ] La terminal de éxito aparece solo tras una respuesta `ok: true`, con el nombre en mayúsculas.
-- [ ] «ENVIAR OTRO MENSAJE» muestra el formulario vacío.
-- [ ] Si el envío falla o no hay red, aparece un aviso sobre el botón, los campos conservan su contenido y se puede reintentar.
+- [x] Con un campo vacío o solo con espacios, el formulario se sacude y no hace ninguna petición.
+- [x] Con un correo mal formado, no se hace ninguna petición.
+- [x] Los campos no admiten más caracteres que su límite.
+- [x] Mientras se envía, el botón está deshabilitado y muestra «ENVIANDO…».
+- [x] Un doble clic produce una sola petición.
+- [x] La terminal de éxito aparece solo tras una respuesta `ok: true`, con el nombre en mayúsculas.
+- [x] «ENVIAR OTRO MENSAJE» muestra el formulario vacío.
+- [x] Si el envío falla o no hay red, aparece un aviso sobre el botón, los campos conservan su contenido y se puede reintentar.
 
 **Envío**
 
-- [ ] Con `.env.local` completo, un envío llega al correo de destino con el asunto y el cuerpo descritos.
-- [ ] Al responder ese correo, el destinatario es el visitante.
-- [ ] Cada caso de la tabla del contrato devuelve el estado indicado.
-- [ ] Una petición con `website` relleno no envía ningún correo.
+- [x] Con `.env.local` completo, un envío llega al correo de destino con el asunto y el cuerpo descritos.
+- [x] Al responder ese correo, el destinatario es el visitante.
+- [x] Cada caso de la tabla del contrato devuelve el estado indicado.
+- [x] Una petición con `website` relleno no envía ningún correo.
 
 **Secretos**
 
-- [ ] `git status` no muestra `.env.local`, y `.env.example` está versionado.
-- [ ] Ningún archivo versionado contiene la clave de Resend ni el correo de destino.
-- [ ] El bundle del cliente y las respuestas de la API no contienen la clave ni el correo de destino.
+- [x] `git status` no muestra `.env.local`, y `.env.example` está versionado.
+- [x] Ningún archivo versionado contiene la clave de Resend ni el correo de destino.
+- [x] El bundle del cliente y las respuestas de la API no contienen la clave ni el correo de destino.
 
 ---
 
