@@ -29,6 +29,9 @@ export function Nav() {
           <Link href="/hall-of-fame" className={activeClass("/hall-of-fame")}>
             Salón de la Fama
           </Link>
+          <Link href="/about" className={activeClass("/about")}>
+            Sobre Nosotros
+          </Link>
         </div>
         <div className="spacer" />
         <div className="coin-counter">
@@ -61,6 +64,9 @@ export function Nav() {
         </Link>
         <Link href="/hall-of-fame" className={activeClass("/hall-of-fame")} onClick={close}>
           Salón de la Fama
+        </Link>
+        <Link href="/about" className={activeClass("/about")} onClick={close}>
+          Sobre Nosotros
         </Link>
         <Link href="/auth" className={activeClass("/auth")} onClick={close}>
           Iniciar Sesión
