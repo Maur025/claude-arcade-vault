@@ -21,7 +21,7 @@ Este spec añade el primer código de servidor y los primeros secretos del proye
 
 - Página `/about` con todas las secciones de `about.jsx`: presentación, tres destacados, separador animado y contacto.
 - Estilos del bloque «ABOUT PAGE» de `home-about/styles.css`.
-- Enlace «Acerca de» en el `Nav` y en el menú móvil.
+- Enlace «Sobre Nosotros» en el `Nav` y en el menú móvil.
 - Formulario de contacto con estados de envío, éxito y error.
 - Endpoint `POST /api/contact`, que se comunica con Resend.
 - Un único correo por envío, dirigido al equipo, con `replyTo` del visitante.
@@ -104,7 +104,7 @@ El correo de destino no se escribe en ningún archivo versionado.
 | `components/contact-form.tsx` | Formulario y terminal de éxito. Client Component.            |
 | `components/about-icons.tsx`  | `HighlightIcon`.                                             |
 | `components/reveal.tsx`       | Admite `aria-hidden` para el separador.                      |
-| `components/nav.tsx`          | Añade «Acerca de».                                           |
+| `components/nav.tsx`          | Añade «Sobre Nosotros».                                      |
 | `lib/contact.ts`              | Tipos y límites.                                             |
 | `app/globals.css`             | Añade el bloque «ABOUT PAGE» y el estilo del aviso de error. |
 | `.env.example`                | Variables sin secretos.                                      |
@@ -122,7 +122,7 @@ Leer también la documentación actual del SDK de Resend para Node.
 1. Instalar `resend` con `pnpm`. Crear `.env.example` y `.env.local`, y añadir `!.env.example` a `.gitignore`. `.env.local` queda sin la clave, que la pone la persona usuaria.
 2. Portar a `app/globals.css` el bloque «ABOUT PAGE», incluido `@keyframes shake`, dentro de `@layer components`.
 3. Crear `components/about-icons.tsx` y `app/about/page.tsx` con la presentación, los destacados y el separador.
-4. Añadir «Acerca de» en `components/nav.tsx`, en escritorio y móvil.
+4. Añadir «Sobre Nosotros» en `components/nav.tsx`, en escritorio y móvil.
 5. Crear `lib/contact.ts` y `app/api/contact/route.ts` con la validación, el honeypot y el envío. Probar con `curl` los casos 400 y 500.
 6. Crear `components/contact-form.tsx` con los campos, la validación en cliente y la sacudida. Añadir la sección de contacto a `/about`.
 7. Conectar el formulario con `/api/contact`: estado de envío, terminal de éxito y aviso de error.
@@ -143,7 +143,7 @@ Cada paso termina con `pnpm lint` y `pnpm build` sin errores.
 
 - [ ] Se ven la presentación, 3 destacados, el separador con 24 píxeles, 3 avisos de contacto y el formulario.
 - [ ] Las secciones con la clase `reveal` aparecen al hacer scroll y no quedan invisibles tras ir a otra ruta y volver.
-- [ ] «Acerca de» aparece en el `Nav` y en el menú móvil, y está activo en `/about`.
+- [ ] «Sobre Nosotros» aparece en el `Nav` y en el menú móvil, y está activo en `/about`.
 
 **Formulario**
 
