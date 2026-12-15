@@ -23,9 +23,6 @@ export function Nav() {
           </div>
         </Link>
         <div className="links">
-          <Link href="/" className={activeClass("/")}>
-            Inicio
-          </Link>
           <Link href="/games" className={activeClass("/games")}>
             Biblioteca
           </Link>
@@ -51,15 +48,9 @@ export function Nav() {
         </button>
       </nav>
 
-      <div
-        className={"av-mobile-backdrop" + (open ? " open" : "")}
-        onClick={close}
-      />
+      <div className={"av-mobile-backdrop" + (open ? " open" : "")} onClick={close} />
       <aside className={"av-mobile-panel" + (open ? " open" : "")}>
-        <div
-          className="pixel neon-cyan"
-          style={{ fontSize: 11, marginBottom: 16 }}
-        >
+        <div className="pixel neon-cyan" style={{ fontSize: 11, marginBottom: 16 }}>
           MENÚ
         </div>
         <Link href="/" className={activeClass("/")} onClick={close}>
@@ -68,11 +59,7 @@ export function Nav() {
         <Link href="/games" className={activeClass("/games")} onClick={close}>
           Biblioteca
         </Link>
-        <Link
-          href="/hall-of-fame"
-          className={activeClass("/hall-of-fame")}
-          onClick={close}
-        >
+        <Link href="/hall-of-fame" className={activeClass("/hall-of-fame")} onClick={close}>
           Salón de la Fama
         </Link>
         <Link href="/auth" className={activeClass("/auth")} onClick={close}>
