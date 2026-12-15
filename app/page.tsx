@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FeatureIcon, FloatingSilhouettes } from "@/components/home-icons";
+import { Reveal } from "@/components/reveal";
 import { GAMES } from "@/lib/games";
 import {
   FAQS,
@@ -46,7 +47,7 @@ export default function HomePage() {
       </section>
 
       {/* WHY */}
-      <section className="home-section">
+      <Reveal className="home-section">
         <div className="section-head">
           <div className="kicker pixel neon-magenta">{"// 01"}</div>
           <h2 className="section-title">¿POR QUÉ ARCADE VAULT?</h2>
@@ -65,10 +66,10 @@ export default function HomePage() {
             </div>
           ))}
         </div>
-      </section>
+      </Reveal>
 
       {/* GAMES PREVIEW */}
-      <section className="home-section">
+      <Reveal className="home-section">
         <div className="section-head">
           <div className="kicker pixel neon-cyan">{"// 02"}</div>
           <h2 className="section-title">JUEGOS DISPONIBLES AHORA</h2>
@@ -92,10 +93,10 @@ export default function HomePage() {
             VER TODOS LOS JUEGOS →
           </Link>
         </div>
-      </section>
+      </Reveal>
 
       {/* STATS */}
-      <section className="home-stats">
+      <Reveal className="home-stats">
         <div className="stats-inner">
           {STATS.map((stat, i) => (
             <div
@@ -109,10 +110,10 @@ export default function HomePage() {
             </div>
           ))}
         </div>
-      </section>
+      </Reveal>
 
       {/* RECENT ACTIVITY / LEADERBOARD */}
-      <section className="home-section">
+      <Reveal className="home-section">
         <div className="section-head">
           <div className="kicker pixel neon-yellow">{"// 03"}</div>
           <h2 className="section-title">ACTIVIDAD EN VIVO</h2>
@@ -170,10 +171,10 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* PRICING */}
-      <section className="home-section">
+      <Reveal className="home-section">
         <div className="section-head">
           <div className="kicker pixel neon-green">{"// 04"}</div>
           <h2 className="section-title">PRECIOS</h2>
@@ -217,10 +218,10 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* FINAL CTA */}
-      <section className="home-final">
+      <Reveal className="home-final">
         <h2 className="final-title pixel">¿LISTO PARA JUGAR?</h2>
         <Link className="btn xl pulse final-cta" href="/games">
           INSERTAR MONEDA →
@@ -228,7 +229,7 @@ export default function HomePage() {
         <div className="final-tag">
           Gratis. Sin registro obligatorio. Empieza en segundos.
         </div>
-      </section>
+      </Reveal>
     </div>
   );
 }
