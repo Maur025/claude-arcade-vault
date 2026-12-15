@@ -7,9 +7,6 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
-  redirects: async () => [
-    { source: "/", destination: "/games", permanent: false },
-  ],
   turbopack: {
     rules: {
       "*.css": {

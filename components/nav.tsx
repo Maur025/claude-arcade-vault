@@ -9,13 +9,14 @@ export function Nav() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
+  // Con "/" solo cuenta la coincidencia exacta: ningún pathname empieza por "//".
   const activeClass = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`) ? "active" : "";
 
   return (
     <>
       <nav className="av-nav">
-        <Link href="/games" className="logo" onClick={close}>
+        <Link href="/" className="logo" onClick={close}>
           <div className="logo-mark" />
           <div className="logo-text neon-cyan">
             ARCADE <span className="neon-magenta">VAULT</span>
@@ -47,25 +48,18 @@ export function Nav() {
         </button>
       </nav>
 
-      <div
-        className={"av-mobile-backdrop" + (open ? " open" : "")}
-        onClick={close}
-      />
+      <div className={"av-mobile-backdrop" + (open ? " open" : "")} onClick={close} />
       <aside className={"av-mobile-panel" + (open ? " open" : "")}>
-        <div
-          className="pixel neon-cyan"
-          style={{ fontSize: 11, marginBottom: 16 }}
-        >
+        <div className="pixel neon-cyan" style={{ fontSize: 11, marginBottom: 16 }}>
           MENÚ
         </div>
+        <Link href="/" className={activeClass("/")} onClick={close}>
+          Inicio
+        </Link>
         <Link href="/games" className={activeClass("/games")} onClick={close}>
           Biblioteca
         </Link>
-        <Link
-          href="/hall-of-fame"
-          className={activeClass("/hall-of-fame")}
-          onClick={close}
-        >
+        <Link href="/hall-of-fame" className={activeClass("/hall-of-fame")} onClick={close}>
           Salón de la Fama
         </Link>
         <Link href="/auth" className={activeClass("/auth")} onClick={close}>

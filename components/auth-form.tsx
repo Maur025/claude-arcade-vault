@@ -2,14 +2,20 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type SubmitEvent } from "react";
+import { useLayoutEffect, useState, type SubmitEvent } from "react";
 
-export function AuthForm() {
+type AuthTab = "in" | "up";
+
+export function AuthForm({ initialTab }: { initialTab: AuthTab }) {
   const router = useRouter();
-  const [tab, setTab] = useState<"in" | "up">("in");
+  const [tab, setTab] = useState<AuthTab>(initialTab);
   const [user, setUser] = useState("");
   const [pass, setPass] = useState("");
   const [email, setEmail] = useState("");
+
+  // Con cacheComponents la ruta se oculta sin desmontarse: sin esto, al volver
+  // se vería la última pestaña elegida y no la que pide la URL.
+  useLayoutEffect(() => () => setTab(initialTab), [initialTab]);
 
   const submit = (e: SubmitEvent) => {
     e.preventDefault();
