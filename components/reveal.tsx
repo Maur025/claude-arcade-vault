@@ -6,8 +6,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 export function Reveal({
   className,
   children,
+  "aria-hidden": ariaHidden,
 }: {
   className: string;
+  "aria-hidden"?: boolean;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -29,7 +31,11 @@ export function Reveal({
   }, [shown]);
 
   return (
-    <section ref={ref} className={`${className} reveal${shown ? " in" : ""}`}>
+    <section
+      ref={ref}
+      className={`${className} reveal${shown ? " in" : ""}`}
+      aria-hidden={ariaHidden}
+    >
       {children}
     </section>
   );
