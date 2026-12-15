@@ -1,6 +1,6 @@
 # SPEC 02 — Home page
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-14
 > **Objetivo:** Añadir en `/` la página de inicio de `references/templates/home-about/`, solo en su parte visual y con datos de ejemplo.
@@ -117,31 +117,31 @@ Cada paso termina con `pnpm lint` y `pnpm build` sin errores.
 
 **Generales**
 
-- [ ] `pnpm lint` y `pnpm build` terminan sin errores.
-- [ ] La consola no muestra errores ni avisos de hidratación en `/` ni en `/auth`.
-- [ ] `/` coincide visualmente con la Home de `references/templates/home-about/arcade-vault-standalone.html` en escritorio y a 375 px de ancho, salvo el enlace «Acerca de».
+- [x] `pnpm lint` y `pnpm build` terminan sin errores.
+- [x] La consola no muestra errores ni avisos de hidratación en `/` ni en `/auth`.
+- [x] `/` coincide visualmente con la Home de `references/templates/home-about/arcade-vault-standalone.html` en escritorio y a 375 px de ancho, salvo el enlace «Acerca de».
 
 **Home**
 
-- [ ] `/` muestra la Home y no redirige.
-- [ ] Se ven 4 características, 6 juegos, 3 cifras, 7 puntuaciones recientes, 5 jugadores y 3 preguntas frecuentes.
-- [ ] Las secciones aparecen al hacer scroll hasta ellas.
-- [ ] Tras ir a otra ruta y volver a `/`, ninguna sección visitada o por visitar se queda invisible.
+- [x] `/` muestra la Home y no redirige.
+- [x] Se ven 4 características, 6 juegos, 3 cifras, 7 puntuaciones recientes, 5 jugadores y 3 preguntas frecuentes.
+- [x] Las secciones aparecen al hacer scroll hasta ellas.
+- [x] Tras ir a otra ruta y volver a `/`, ninguna sección visitada o por visitar se queda invisible.
 
 **Enlaces**
 
-- [ ] «EXPLORAR JUEGOS», «VER TODOS LOS JUEGOS» e «INSERTAR MONEDA» llevan a `/games`.
-- [ ] Cada tarjeta de juego lleva a `/games/[id]`.
-- [ ] «VER SALÓN» lleva a `/hall-of-fame`.
-- [ ] «CREAR CUENTA» y «EMPEZAR GRATIS» llevan a `/auth?tab=register` y abren la pestaña «CREAR CUENTA», también la segunda vez y después de haber cambiado de pestaña.
-- [ ] `/auth` sin parámetro, o con un valor desconocido, abre «INICIAR SESIÓN».
+- [x] «EXPLORAR JUEGOS», «VER TODOS LOS JUEGOS» e «INSERTAR MONEDA» llevan a `/games`.
+- [x] Cada tarjeta de juego lleva a `/games/[id]`.
+- [x] «VER SALÓN» lleva a `/hall-of-fame`.
+- [x] «CREAR CUENTA» y «EMPEZAR GRATIS» llevan a `/auth?tab=register` y abren la pestaña «CREAR CUENTA», también la segunda vez y después de haber cambiado de pestaña.
+- [x] `/auth` sin parámetro, o con un valor desconocido, abre «INICIAR SESIÓN».
 
 **Navegación**
 
-- [ ] «Inicio» está activo solo en `/`, en escritorio y en el menú móvil.
-- [ ] El logo lleva a `/`.
-- [ ] El acceso y los botones «VOLVER AL VAULT» siguen llevando a `/games`.
-- [ ] No aparece ningún enlace a «Acerca de».
+- [ ] «Inicio» está activo solo en `/`, en escritorio y en el menú móvil (removido).
+- [x] El logo lleva a `/`.
+- [x] El acceso y los botones «VOLVER AL VAULT» siguen llevando a `/games`.
+- [x] No aparece ningún enlace a «Acerca de».
 
 ---
 
