@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tetris</title>
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+    try { document.documentElement.dataset.skin = localStorage.getItem('skin') || 'retro'; } catch (e) { document.documentElement.dataset.skin = 'retro'; }
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header">
+    <h1 class="title" aria-label="TETRIS">
+      <span style="color: #e57373">T</span>
+      <span style="color: #ffb74d">E</span>
+      <span style="color: #ffd54f">T</span>
+      <span style="color: #81c784">R</span>
+      <span style="color: #4dd0e1">I</span>
+      <span style="color: #ba68c8">S</span>
+    </h1>
+    <select id="skin-select" class="skin-select" aria-label="Skin" title="Cambiar skin">
+      <option value="retro">Retro</option>
+      <option value="neon">Neon</option>
+      <option value="pastel">Pastel</option>
+      <option value="pixel">Pixel art</option>
+    </select>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Cambiar a modo claro" title="Cambiar tema"></button>
+    </header>
+
+    <div class="game-container">
+      <canvas id="board" width="300" height="600"></canvas>
+
+      <aside class="panel">
+        <div class="panel-section">
+          <span class="label">SCORE</span>
+          <span class="value" id="score">0</span>
+        </div>
+        <div class="panel-section">
+          <span class="label">LINES</span>
+          <span class="value" id="lines">0</span>
+        </div>
+        <div class="panel-section">
+          <span class="label">LEVEL</span>
+          <span class="value" id="level">1</span>
+        </div>
+
+        <div class="panel-section">
+          <span class="label">NEXT</span>
+          <canvas id="next-canvas" width="120" height="120"></canvas>
+        </div>
+
+        <div class="panel-section controls">
+          <span class="label">CONTROLS</span>
+          <ul>
+            <li><kbd>←</kbd><kbd>→</kbd> mover</li>
+            <li><kbd>↑</kbd> rotar</li>
+            <li><kbd>↓</kbd> bajar</li>
+            <li><kbd>Space</kbd> caída</li>
+            <li><kbd>P</kbd><kbd>Esc</kbd> pausa</li>
+          </ul>
+        </div>
+      </aside>
+
+      <div id="overlay" class="overlay hidden">
+        <div class="overlay-box">
+          <p id="overlay-title">GAME OVER</p>
+          <p id="overlay-score"></p>
+
+          <form id="name-form" class="name-form" hidden>
+            <p class="new-record">¡Tu puntuación entra en el top 5!</p>
+            <div class="name-row">
+              <input id="player-name" type="text" maxlength="12" placeholder="Tu nombre" aria-label="Nombre del jugador" autocomplete="off" />
+              <button type="submit">Guardar</button>
+            </div>
+          </form>
+
+          <div id="records" class="records">
+            <span class="label">TOP 5</span>
+            <ol id="records-list"></ol>
+            <p class="records-stats">Mejor combo: <strong id="best-combo">0</strong> · Máx. líneas: <strong id="best-lines">0</strong></p>
+            <button id="reset-records-btn" class="reset-records" type="button">Borrar récords</button>
+          </div>
+
+          <button id="resume-btn" class="menu-btn" type="button">Reanudar</button>
+          <button id="restart-btn" class="menu-btn" type="button">Reiniciar</button>
+          <div id="pause-options" class="pause-options">
+            <button id="controls-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-controls">Ver controles</button>
+            <div id="menu-controls" class="controls hidden">
+              <ul>
+                <li><kbd>←</kbd><kbd>→</kbd> mover</li>
+                <li><kbd>↑</kbd><kbd>X</kbd> rotar</li>
+                <li><kbd>↓</kbd> bajar</li>
+                <li><kbd>Space</kbd> caída</li>
+                <li><kbd>P</kbd><kbd>Esc</kbd> pausa</li>
+              </ul>
+            </div>
+            <label class="start-level">
+              Nivel inicial
+              <select id="start-level" autocomplete="off"></select>
+            </label>
+            <p class="menu-hint">Se aplica en la próxima partida</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
