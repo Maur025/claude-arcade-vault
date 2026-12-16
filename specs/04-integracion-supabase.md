@@ -1,6 +1,6 @@
 # SPEC 04 — Integración de Supabase
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 03
 > **Fecha:** 2026-12-15
 > **Objetivo:** Conectar la aplicación Next.js con el proyecto de Supabase mediante clientes de servidor y de navegador y un proxy que refresca la sesión, sin añadir lógica de negocio.
@@ -88,18 +88,18 @@ Cada paso termina con `pnpm lint` y `pnpm build` sin errores.
 
 ## Criterios de aceptación
 
-- [ ] `package.json` incluye `@supabase/supabase-js` y `@supabase/ssr`.
-- [ ] Existen `lib/supabase/client.ts`, `lib/supabase/server.ts`, `lib/supabase/proxy.ts` y `proxy.ts`.
-- [ ] `pnpm lint` y `pnpm build` terminan sin errores, con y sin las variables de Supabase.
-- [ ] Sin las variables de Supabase, todas las rutas se ven como antes.
-- [ ] La comprobación desde el cliente de servidor devolvió `PGRST205`.
-- [ ] La comprobación desde el cliente de navegador devolvió `PGRST205`.
-- [ ] No queda ningún archivo temporal de comprobación.
-- [ ] `/`, `/games`, `/games/[id]`, `/games/[id]/play`, `/hall-of-fame`, `/about` y `/auth` se ven igual que antes, sin errores en la consola ni en el servidor.
-- [ ] El formulario de contacto sigue enviando.
-- [ ] `git status` no muestra `.env.local`.
-- [ ] Ningún archivo ni variable contiene una clave `secret` o `service_role`.
-- [ ] La base de datos sigue sin tablas ni migraciones.
+- [x] `package.json` incluye `@supabase/supabase-js` y `@supabase/ssr`.
+- [x] Existen `lib/supabase/client.ts`, `lib/supabase/server.ts`, `lib/supabase/proxy.ts` y `proxy.ts`.
+- [x] `pnpm lint` y `pnpm build` terminan sin errores, con y sin las variables de Supabase.
+- [x] Sin las variables de Supabase, todas las rutas se ven como antes.
+- [x] La comprobación desde el cliente de servidor devolvió `PGRST205`.
+- [x] La comprobación desde el cliente de navegador devolvió `PGRST205`.
+- [x] No queda ningún archivo temporal de comprobación.
+- [x] `/`, `/games`, `/games/[id]`, `/games/[id]/play`, `/hall-of-fame`, `/about` y `/auth` se ven igual que antes, sin errores en la consola ni en el servidor.
+- [x] El formulario de contacto sigue enviando.
+- [x] `git status` no muestra `.env.local`.
+- [x] Ningún archivo ni variable contiene una clave `secret` o `service_role`.
+- [x] La base de datos sigue sin tablas ni migraciones.
 
 ---
 
