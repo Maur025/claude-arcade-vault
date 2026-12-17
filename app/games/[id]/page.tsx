@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { formatPlays, getGame, getGames } from "@/lib/games";
-import { seededScores } from "@/lib/games-legacy";
+import { formatPlays, getGame, getGames, getTopScores } from "@/lib/games";
 
 export async function generateStaticParams() {
   try {
@@ -46,7 +45,7 @@ async function GameDetail({
   const game = await getGame(id);
   if (!game) notFound();
 
-  const scores = seededScores(id.length * 17 + 3, 10);
+  const scores = await getTopScores({ gameId: id, limit: 10 });
 
   return (
     <div className="av-detail fade-in">
@@ -107,9 +106,23 @@ async function GameDetail({
       <aside>
         <div className="leaderboard">
           <h3>MEJORES PUNTUACIONES</h3>
+          {scores.length === 0 && (
+            <div
+              className="pixel"
+              style={{
+                padding: "32px 16px",
+                textAlign: "center",
+                fontSize: 11,
+                color: "var(--ink-faint)",
+                letterSpacing: "0.1em",
+              }}
+            >
+              AÚN SIN PUNTUACIONES
+            </div>
+          )}
           {scores.map((r, i) => (
             <div
-              key={r.name}
+              key={r.rank}
               className={"lb-row" + (i < 3 ? ` top${i + 1}` : "")}
             >
               <div className="rk">#{String(r.rank).padStart(2, "0")}</div>
