@@ -1,6 +1,6 @@
 # SPEC 05 — Juego Asteroids
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-16
 > **Objetivo:** Portar el juego de `references/started-games/02-asteroids/` a un módulo TypeScript y jugarlo de verdad en `/games/asteroids/play`, sustituyendo la entrada «ROCAS» del catálogo por «ASTEROIDS».
@@ -125,44 +125,44 @@ Cada paso termina con `pnpm lint` y `pnpm build` sin errores.
 
 **Catálogo**
 
-- [ ] `/games/asteroids` y `/games/asteroids/play` cargan; `/games/rocas` devuelve 404.
-- [ ] La biblioteca, la Home y la ficha del juego muestran «ASTEROIDS» y la portada se ve igual que la de «ROCAS».
-- [ ] La descripción de la ficha no menciona OVNIs.
-- [ ] La actividad en vivo de la Home dice «Asteroids». `grep -ri rocas app components lib` no devuelve resultados.
+- [x] `/games/asteroids` y `/games/asteroids/play` cargan; `/games/rocas` devuelve 404.
+- [x] La biblioteca, la Home y la ficha del juego muestran «ASTEROIDS» y la portada se ve igual que la de «ROCAS».
+- [x] La descripción de la ficha no menciona OVNIs.
+- [x] La actividad en vivo de la Home dice «Asteroids». `grep -ri rocas app components lib` no devuelve resultados.
 
 **Juego**
 
-- [ ] La nave gira con `←` `→`, propulsa con `↑` y dispara con `Espacio`, con el cooldown de 0,2 s del original.
-- [ ] El espacio es toroidal: nave, balas, asteroides y power-ups reaparecen por el borde opuesto.
-- [ ] Un asteroide grande da 20 puntos, uno mediano 50 y uno pequeño 100, y se parte en dos del tamaño inferior.
-- [ ] Aparecen el power-up de disparo triple (una vez por nivel) y el de escudo (a intervalos de 15 a 25 s), y dibujan `TRIPLE n s` y `ESCUDO n s` en el canvas.
-- [ ] Al chocar se pierde una vida, se reaparece tras 2 s con 3 s de invencibilidad parpadeante, y sin vidas se acaba la partida.
-- [ ] Al limpiar todos los asteroides se pasa al nivel siguiente con `3 + nivel` asteroides.
-- [ ] El canvas no dibuja `SCORE`, `NIVEL`, iconos de vida ni `GAME OVER`.
+- [x] La nave gira con `←` `→`, propulsa con `↑` y dispara con `Espacio`, con el cooldown de 0,2 s del original.
+- [x] El espacio es toroidal: nave, balas, asteroides y power-ups reaparecen por el borde opuesto.
+- [x] Un asteroide grande da 20 puntos, uno mediano 50 y uno pequeño 100, y se parte en dos del tamaño inferior.
+- [x] Aparecen el power-up de disparo triple (una vez por nivel) y el de escudo (a intervalos de 15 a 25 s), y dibujan `TRIPLE n s` y `ESCUDO n s` en el canvas.
+- [x] Al chocar se pierde una vida, se reaparece tras 2 s con 3 s de invencibilidad parpadeante, y sin vidas se acaba la partida.
+- [x] Al limpiar todos los asteroides se pasa al nivel siguiente con `3 + nivel` asteroides.
+- [x] El canvas no dibuja `SCORE`, `NIVEL`, iconos de vida ni `GAME OVER`.
 
 **Integración con la plataforma**
 
-- [ ] El HUD HTML muestra puntuación, vidas y nivel reales y se actualiza al jugar.
-- [ ] PAUSA congela el juego y muestra «EN PAUSA»; REANUDAR continúa sin salto de movimiento.
-- [ ] Al perder la última vida aparece el modal «FIN DEL JUEGO» con la puntuación real.
-- [ ] FIN abre el modal con la puntuación actual y deja el juego detenido.
-- [ ] «JUGAR DE NUEVO» empieza una partida con 0 puntos, 3 vidas y nivel 1.
-- [ ] Con el modal abierto o en pausa, `Espacio` y las flechas no mueven la nave ni bloquean el scroll ni la escritura del nombre.
-- [ ] «GUARDAR PUNTUACIÓN» muestra el aviso visual y no hace ninguna petición de red.
+- [x] El HUD HTML muestra puntuación, vidas y nivel reales y se actualiza al jugar.
+- [x] PAUSA congela el juego y muestra «EN PAUSA»; REANUDAR continúa sin salto de movimiento.
+- [x] Al perder la última vida aparece el modal «FIN DEL JUEGO» con la puntuación real.
+- [x] FIN abre el modal con la puntuación actual y deja el juego detenido.
+- [x] «JUGAR DE NUEVO» empieza una partida con 0 puntos, 3 vidas y nivel 1.
+- [x] Con el modal abierto o en pausa, `Espacio` y las flechas no mueven la nave ni bloquean el scroll ni la escritura del nombre.
+- [x] «GUARDAR PUNTUACIÓN» muestra el aviso visual y no hace ninguna petición de red.
 
 **Ciclo de vida y teclado**
 
-- [ ] Al navegar a otra ruta, el juego queda en pausa, no hay ningún `requestAnimationFrame` activo y las flechas y `Espacio` vuelven a hacer scroll y a activar botones en la nueva ruta.
-- [ ] Al volver a `/games/asteroids/play` el juego sigue en pausa, con el mismo estado y sin teclas «pegadas».
-- [ ] SALIR y luego entrar de nuevo muestra una partida nueva.
-- [ ] Tras pulsar REANUDAR con el ratón, `Espacio` dispara y no vuelve a pulsar el botón.
-- [ ] La consola no muestra errores ni avisos de hidratación en la ruta del juego.
+- [x] Al navegar a otra ruta, el juego queda en pausa, no hay ningún `requestAnimationFrame` activo y las flechas y `Espacio` vuelven a hacer scroll y a activar botones en la nueva ruta.
+- [x] Al volver a `/games/asteroids/play` el juego sigue en pausa, con el mismo estado y sin teclas «pegadas».
+- [x] SALIR y luego entrar de nuevo muestra una partida nueva.
+- [x] Tras pulsar REANUDAR con el ratón, `Espacio` dispara y no vuelve a pulsar el botón.
+- [x] La consola no muestra errores ni avisos de hidratación en la ruta del juego.
 
 **Escalado y otros juegos**
 
-- [ ] A 375 px, 768 px y 1280 px de ancho el canvas conserva 4:3, no desborda `.crt-screen` y los disparos y colisiones siguen funcionando.
-- [ ] `/games/bloque-buster/play` y las otras seis rutas de juego siguen con la simulación de antes.
-- [ ] `pnpm lint` y `pnpm build` terminan sin errores.
+- [x] A 375 px, 768 px y 1280 px de ancho el canvas conserva 4:3, no desborda `.crt-screen` y los disparos y colisiones siguen funcionando.
+- [x] `/games/bloque-buster/play` y las otras seis rutas de juego siguen con la simulación de antes.
+- [x] `pnpm lint` y `pnpm build` terminan sin errores.
 
 ---
 
