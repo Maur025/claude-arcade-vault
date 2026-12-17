@@ -696,10 +696,13 @@
     background: var(--green); box-shadow: 0 0 6px var(--green);
   }
 
+  /* 800×600 lógicos escalados por CSS al ancho de .crt-screen (4:3). */
   .asteroids-canvas {
     display: block;
     width: 100%;
     height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
     outline: none;
   }
 
