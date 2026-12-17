@@ -696,6 +696,13 @@
     background: var(--green); box-shadow: 0 0 6px var(--green);
   }
 
+  .asteroids-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+  }
+
   /* fake in-screen game */
   .game-arena {
     position: absolute; inset: 0;

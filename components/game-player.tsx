@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { AsteroidsCanvas } from "@/components/asteroids-canvas";
 import type { Game } from "@/lib/games";
 
 const NEW_RUN = { score: 0, lives: 3, level: 1 };
@@ -13,9 +14,10 @@ export function GamePlayer({ game }: { game: Pick<Game, "id" | "title"> }) {
   const [over, setOver] = useState(false);
   const [name, setName] = useState(GUEST_NAME);
   const [saved, setSaved] = useState(false);
+  const isAsteroids = game.id === "asteroids";
 
   useEffect(() => {
-    if (over || paused) return;
+    if (isAsteroids || over || paused) return;
     const timer = setInterval(() => {
       const points = Math.floor(10 + Math.random() * 90);
       setRun((run) => {
@@ -25,7 +27,7 @@ export function GamePlayer({ game }: { game: Pick<Game, "id" | "title"> }) {
       });
     }, 220);
     return () => clearInterval(timer);
-  }, [over, paused]);
+  }, [isAsteroids, over, paused]);
 
   const restart = () => {
     setRun(NEW_RUN);
@@ -90,13 +92,20 @@ export function GamePlayer({ game }: { game: Pick<Game, "id" | "title"> }) {
 
       <div className="crt">
         <div className="crt-screen">
-          <div className="game-arena">
-            <div className="grid-floor" />
-            <div className="enemy e1" />
-            <div className="enemy e2" />
-            <div className="enemy e3" />
-            <div className="player-ship" />
-          </div>
+          {isAsteroids ? (
+            <AsteroidsCanvas
+              onStats={setRun}
+              onGameOver={() => setOver(true)}
+            />
+          ) : (
+            <div className="game-arena">
+              <div className="grid-floor" />
+              <div className="enemy e1" />
+              <div className="enemy e2" />
+              <div className="enemy e3" />
+              <div className="player-ship" />
+            </div>
+          )}
           {paused && (
             <div
               className="crt-content"
