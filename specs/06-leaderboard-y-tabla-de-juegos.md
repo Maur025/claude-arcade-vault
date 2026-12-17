@@ -1,6 +1,6 @@
 # SPEC 06 — Leaderboard y tabla de juegos
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 04, SPEC 05
 > **Fecha:** 2026-12-17
 > **Objetivo:** Crear en Supabase las tablas `games` y `scores`, leer el catálogo desde la base de datos y guardar y mostrar puntuaciones reales por juego en la ficha `/games/[id]` y en el Salón de la Fama.
@@ -151,40 +151,40 @@ Cada paso termina con `pnpm lint` y `pnpm build` sin errores.
 
 **Base de datos**
 
-- [ ] Existen `supabase/migrations/*_create_games_scores.sql` y `*_seed_asteroids.sql`, y están aplicadas en el proyecto.
-- [ ] `games` y `scores` tienen RLS activo; `anon` puede leer ambas e insertar en `scores`, y no puede insertar en `games` ni actualizar o borrar nada.
-- [ ] `games` contiene una sola fila, `asteroids`, con los datos que tenía la entrada del catálogo.
-- [ ] `scores.game_id` rechaza un `game_id` que no existe en `games`.
-- [ ] `get_advisors` no reporta tablas sin RLS.
+- [x] Existen `supabase/migrations/*_create_games_scores.sql` y `*_seed_asteroids.sql`, y están aplicadas en el proyecto.
+- [x] `games` y `scores` tienen RLS activo; `anon` puede leer ambas e insertar en `scores`, y no puede insertar en `games` ni actualizar o borrar nada.
+- [x] `games` contiene una sola fila, `asteroids`, con los datos que tenía la entrada del catálogo.
+- [x] `scores.game_id` rechaza un `game_id` que no existe en `games`.
+- [x] `get_advisors` no reporta tablas sin RLS.
 
 **Catálogo**
 
-- [ ] Home, `/games` y `/games/asteroids` muestran Asteroids leído de la base de datos.
-- [ ] `/games/bloque-buster` y cualquier id no insertado en `games` devuelven 404, también en `/play`.
-- [ ] `lib/games.ts` no contiene `GAMES` ni `seededScores`; `grep -r seededScores app components lib` no devuelve resultados.
-- [ ] `best` y `plays` de la tarjeta y de la ficha reflejan las filas de `scores` y valen 0 sin partidas.
+- [x] Home, `/games` y `/games/asteroids` muestran Asteroids leído de la base de datos.
+- [x] `/games/bloque-buster` y cualquier id no insertado en `games` devuelven 404, también en `/play`.
+- [x] `lib/games.ts` no contiene `GAMES` ni `seededScores`; `grep -r seededScores app components lib` no devuelve resultados.
+- [x] `best` y `plays` de la tarjeta y de la ficha reflejan las filas de `scores` y valen 0 sin partidas.
 
 **Guardar puntuación**
 
-- [ ] Al terminar una partida de Asteroids y pulsar «GUARDAR PUNTUACIÓN» se inserta una fila con el `game_id`, el nombre y la puntuación reales.
-- [ ] El botón se deshabilita mientras guarda y no permite guardar dos veces la misma partida.
-- [ ] Si falla la inserción (por ejemplo sin red) se muestra un error y se puede reintentar; el aviso «PUNTUACIÓN GUARDADA» solo aparece tras un guardado correcto.
-- [ ] «JUGAR DE NUEVO» permite guardar la partida siguiente como una fila nueva.
+- [x] Al terminar una partida de Asteroids y pulsar «GUARDAR PUNTUACIÓN» se inserta una fila con el `game_id`, el nombre y la puntuación reales.
+- [x] El botón se deshabilita mientras guarda y no permite guardar dos veces la misma partida.
+- [x] Si falla la inserción (por ejemplo sin red) se muestra un error y se puede reintentar; el aviso «PUNTUACIÓN GUARDADA» solo aparece tras un guardado correcto.
+- [x] «JUGAR DE NUEVO» permite guardar la partida siguiente como una fila nueva.
 
 **Leaderboard y Salón de la Fama**
 
-- [ ] `/games/asteroids` muestra el Top 10 real, ordenado por puntuación descendente y, en empate, por fecha ascendente.
-- [ ] Sin puntuaciones, la ficha y el Salón de la Fama muestran un estado vacío, no filas falsas ni errores.
-- [ ] `/hall-of-fame` tiene pestañas «GENERAL» y una por juego (hoy solo Asteroids), con hasta 50 filas.
-- [ ] «GENERAL» muestra la columna de juego; la pestaña de un juego solo muestra sus puntuaciones.
-- [ ] Una puntuación recién guardada aparece en la ficha y en el Salón de la Fama sin esperar a un nuevo build.
+- [x] `/games/asteroids` muestra el Top 10 real, ordenado por puntuación descendente y, en empate, por fecha ascendente.
+- [x] Sin puntuaciones, la ficha y el Salón de la Fama muestran un estado vacío, no filas falsas ni errores.
+- [x] `/hall-of-fame` tiene pestañas «GENERAL» y una por juego (hoy solo Asteroids), con hasta 50 filas.
+- [x] «GENERAL» muestra la columna de juego; la pestaña de un juego solo muestra sus puntuaciones.
+- [x] Una puntuación recién guardada aparece en la ficha y en el Salón de la Fama sin esperar a un nuevo build.
 
 **General**
 
-- [ ] `pnpm lint` y `pnpm build` terminan sin errores.
-- [ ] La consola y el servidor no muestran errores ni avisos de hidratación en `/`, `/games`, `/games/asteroids`, `/games/asteroids/play` y `/hall-of-fame`.
-- [ ] `git status` no muestra `.env.local` y ningún archivo contiene una clave `secret` o `service_role`.
-- [ ] El juego de Asteroids, la pausa, el escalado y el ciclo de vida con `<Activity>` siguen como en el SPEC 05.
+- [x] `pnpm lint` y `pnpm build` terminan sin errores.
+- [x] La consola y el servidor no muestran errores ni avisos de hidratación en `/`, `/games`, `/games/asteroids`, `/games/asteroids/play` y `/hall-of-fame`.
+- [x] `git status` no muestra `.env.local` y ningún archivo contiene una clave `secret` o `service_role`.
+- [x] El juego de Asteroids, la pausa, el escalado y el ciclo de vida con `<Activity>` siguen como en el SPEC 05.
 
 ---
 
