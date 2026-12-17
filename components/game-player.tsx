@@ -23,27 +23,12 @@ export function GamePlayer({ game }: { game: Pick<Game, "id" | "title"> }) {
   // Invalida la respuesta de un guardado si la partida se reinició mientras tanto.
   const runId = useRef(0);
   const savingRef = useRef(false);
-  const isAsteroids = game.id === "asteroids";
   const asteroidsRef = useRef<AsteroidsHandle>(null);
 
   // Al ocultarse la ruta (<Activity>) el motor se pausa: la UI debe reflejarlo.
   useEffect(() => {
-    if (!isAsteroids) return;
     return () => setPaused(true);
-  }, [isAsteroids]);
-
-  useEffect(() => {
-    if (isAsteroids || over || paused) return;
-    const timer = setInterval(() => {
-      const points = Math.floor(10 + Math.random() * 90);
-      setRun((run) => {
-        const next = run.score + points;
-        const level = next % 2500 < 100 ? run.level + 1 : run.level;
-        return { ...run, score: next, level };
-      });
-    }, 220);
-    return () => clearInterval(timer);
-  }, [isAsteroids, over, paused]);
+  }, []);
 
   const togglePause = () => {
     const next = !paused;
@@ -143,21 +128,11 @@ export function GamePlayer({ game }: { game: Pick<Game, "id" | "title"> }) {
 
       <div className="crt">
         <div className="crt-screen">
-          {isAsteroids ? (
-            <AsteroidsCanvas
-              ref={asteroidsRef}
-              onStats={setRun}
-              onGameOver={() => setOver(true)}
-            />
-          ) : (
-            <div className="game-arena">
-              <div className="grid-floor" />
-              <div className="enemy e1" />
-              <div className="enemy e2" />
-              <div className="enemy e3" />
-              <div className="player-ship" />
-            </div>
-          )}
+          <AsteroidsCanvas
+            ref={asteroidsRef}
+            onStats={setRun}
+            onGameOver={() => setOver(true)}
+          />
           {paused && (
             <div
               className="crt-content"

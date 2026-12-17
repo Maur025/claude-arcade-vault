@@ -2,8 +2,15 @@
 
 import { useState } from "react";
 import { GameCard } from "@/components/game-card";
-import type { Game } from "@/lib/games";
-import { CATS } from "@/lib/games-legacy";
+import type { Game, GameCategory } from "@/lib/games";
+
+const CATS: ("TODOS" | GameCategory)[] = [
+  "TODOS",
+  "ARCADE",
+  "PUZZLE",
+  "SHOOTER",
+  "VERSUS",
+];
 
 export function Library({
   games,
