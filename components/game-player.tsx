@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { saveScore } from "@/app/actions/scores";
 import {
   AsteroidsCanvas,
   type AsteroidsHandle,
@@ -17,6 +18,11 @@ export function GamePlayer({ game }: { game: Pick<Game, "id" | "title"> }) {
   const [over, setOver] = useState(false);
   const [name, setName] = useState(GUEST_NAME);
   const [saved, setSaved] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  // Invalida la respuesta de un guardado si la partida se reinició mientras tanto.
+  const runId = useRef(0);
+  const savingRef = useRef(false);
   const isAsteroids = game.id === "asteroids";
   const asteroidsRef = useRef<AsteroidsHandle>(null);
 
@@ -60,6 +66,33 @@ export function GamePlayer({ game }: { game: Pick<Game, "id" | "title"> }) {
     setPaused(false);
     setOver(false);
     setSaved(false);
+    setSaving(false);
+    setSaveError(null);
+    savingRef.current = false;
+    runId.current += 1;
+  };
+
+  const save = async () => {
+    if (savingRef.current || saved) return;
+    savingRef.current = true;
+    setSaving(true);
+    setSaveError(null);
+    const run = runId.current;
+    let result: Awaited<ReturnType<typeof saveScore>>;
+    try {
+      result = await saveScore({
+        gameId: game.id,
+        playerName: name,
+        score,
+      });
+    } catch {
+      result = { ok: false, error: "Sin conexión. Inténtalo de nuevo." };
+    }
+    if (run !== runId.current) return;
+    savingRef.current = false;
+    setSaving(false);
+    if (result.ok) setSaved(true);
+    else setSaveError(result.error);
   };
 
   // Con cacheComponents la ruta se conserva al salir: hay que reiniciarla a mano.
@@ -174,13 +207,31 @@ export function GamePlayer({ game }: { game: Pick<Game, "id" | "title"> }) {
                 <button
                   type="button"
                   className="btn yellow"
-                  onClick={() => setSaved(true)}
+                  onClick={save}
+                  disabled={saving}
                 >
-                  GUARDAR PUNTUACIÓN
+                  {saving
+                    ? "GUARDANDO…"
+                    : saveError
+                      ? "REINTENTAR"
+                      : "GUARDAR PUNTUACIÓN"}
                 </button>
               </div>
             ) : (
               <div className="toast-saved">▸ PUNTUACIÓN GUARDADA_</div>
+            )}
+            {saveError && !saved && (
+              <div
+                role="alert"
+                style={{
+                  color: "var(--magenta)",
+                  fontSize: 12,
+                  marginTop: 10,
+                  letterSpacing: "0.08em",
+                }}
+              >
+                {saveError}
+              </div>
             )}
             <div className="actions">
               <button type="button" className="btn" onClick={restart}>
