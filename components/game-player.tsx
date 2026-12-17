@@ -1,8 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { AsteroidsCanvas } from "@/components/asteroids-canvas";
+import { useEffect, useRef, useState } from "react";
+import {
+  AsteroidsCanvas,
+  type AsteroidsHandle,
+} from "@/components/asteroids-canvas";
 import type { Game } from "@/lib/games";
 
 const NEW_RUN = { score: 0, lives: 3, level: 1 };
@@ -15,6 +18,13 @@ export function GamePlayer({ game }: { game: Pick<Game, "id" | "title"> }) {
   const [name, setName] = useState(GUEST_NAME);
   const [saved, setSaved] = useState(false);
   const isAsteroids = game.id === "asteroids";
+  const asteroidsRef = useRef<AsteroidsHandle>(null);
+
+  // Al ocultarse la ruta (<Activity>) el motor se pausa: la UI debe reflejarlo.
+  useEffect(() => {
+    if (!isAsteroids) return;
+    return () => setPaused(true);
+  }, [isAsteroids]);
 
   useEffect(() => {
     if (isAsteroids || over || paused) return;
@@ -29,7 +39,23 @@ export function GamePlayer({ game }: { game: Pick<Game, "id" | "title"> }) {
     return () => clearInterval(timer);
   }, [isAsteroids, over, paused]);
 
+  const togglePause = () => {
+    const next = !paused;
+    setPaused(next);
+    if (next) asteroidsRef.current?.pause();
+    else asteroidsRef.current?.resume();
+    // Sin foco en el canvas, Espacio volvería a activar el botón.
+    asteroidsRef.current?.focus();
+  };
+
+  const finish = () => {
+    asteroidsRef.current?.pause();
+    setOver(true);
+  };
+
   const restart = () => {
+    asteroidsRef.current?.restart();
+    asteroidsRef.current?.focus();
     setRun(NEW_RUN);
     setPaused(false);
     setOver(false);
@@ -66,18 +92,10 @@ export function GamePlayer({ game }: { game: Pick<Game, "id" | "title"> }) {
           </div>
         </div>
         <div className="hud-actions">
-          <button
-            type="button"
-            className="btn yellow"
-            onClick={() => setPaused((p) => !p)}
-          >
+          <button type="button" className="btn yellow" onClick={togglePause}>
             {paused ? "REANUDAR" : "PAUSA"}
           </button>
-          <button
-            type="button"
-            className="btn magenta"
-            onClick={() => setOver(true)}
-          >
+          <button type="button" className="btn magenta" onClick={finish}>
             FIN
           </button>
           <Link
@@ -94,6 +112,7 @@ export function GamePlayer({ game }: { game: Pick<Game, "id" | "title"> }) {
         <div className="crt-screen">
           {isAsteroids ? (
             <AsteroidsCanvas
+              ref={asteroidsRef}
               onStats={setRun}
               onGameOver={() => setOver(true)}
             />

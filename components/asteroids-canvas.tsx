@@ -1,11 +1,19 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
 import { createAsteroids } from "@/lib/games/asteroids/engine";
 import type {
   AsteroidsCallbacks,
   AsteroidsGame,
 } from "@/lib/games/asteroids/types";
+
+/** Control del motor que ve la plataforma (HUD, modal). */
+export type AsteroidsHandle = Pick<
+  AsteroidsGame,
+  "pause" | "resume" | "restart"
+> & {
+  focus: () => void;
+};
 
 /**
  * Monta el motor de Asteroids en un <canvas>.
@@ -17,7 +25,8 @@ import type {
 export function AsteroidsCanvas({
   onStats,
   onGameOver,
-}: AsteroidsCallbacks) {
+  ref,
+}: AsteroidsCallbacks & { ref?: Ref<AsteroidsHandle> }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const gameRef = useRef<AsteroidsGame | null>(null);
 
@@ -26,6 +35,13 @@ export function AsteroidsCanvas({
   useEffect(() => {
     handlersRef.current = { onStats, onGameOver };
   });
+
+  useImperativeHandle(ref, () => ({
+    pause: () => gameRef.current?.pause(),
+    resume: () => gameRef.current?.resume(),
+    restart: () => gameRef.current?.restart(),
+    focus: () => canvasRef.current?.focus(),
+  }));
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -36,7 +52,11 @@ export function AsteroidsCanvas({
     });
     const game = gameRef.current;
     game.attach();
-    return () => game.detach();
+    return () => {
+      // Al ocultarse la ruta el juego queda en pausa y suelta el teclado.
+      game.pause();
+      game.detach();
+    };
   }, []);
 
   return (
