@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FeatureIcon, FloatingSilhouettes } from "@/components/home-icons";
 import { Reveal } from "@/components/reveal";
-import { GAMES } from "@/lib/games-legacy";
+import { getGames, type Game } from "@/lib/games";
 import {
   FAQS,
   FEATURES,
@@ -11,7 +11,15 @@ import {
   TOP_PLAYERS,
 } from "@/lib/home";
 
-export default function HomePage() {
+export default async function HomePage() {
+  let games: Game[] = [];
+  let gamesError = false;
+  try {
+    games = await getGames();
+  } catch {
+    gamesError = true;
+  }
+
   return (
     <div className="home fade-in">
       {/* HERO */}
@@ -75,8 +83,20 @@ export default function HomePage() {
           <h2 className="section-title">JUEGOS DISPONIBLES AHORA</h2>
           <div className="section-rule" />
         </div>
+        {gamesError && (
+          <div
+            role="alert"
+            style={{
+              textAlign: "center",
+              padding: 24,
+              color: "var(--ink-faint)",
+            }}
+          >
+            NO SE PUDO CARGAR EL CATÁLOGO
+          </div>
+        )}
         <div className="mini-rail">
-          {GAMES.slice(0, 6).map((game) => (
+          {games.slice(0, 6).map((game) => (
             <Link key={game.id} className="mini-card" href={`/games/${game.id}`}>
               <div className="mini-cover">
                 <div className={"cover-bg " + game.cover} />

@@ -2,13 +2,20 @@
 
 import { useState } from "react";
 import { GameCard } from "@/components/game-card";
-import { CATS, GAMES } from "@/lib/games-legacy";
+import type { Game } from "@/lib/games";
+import { CATS } from "@/lib/games-legacy";
 
-export function Library() {
+export function Library({
+  games,
+  error = false,
+}: {
+  games: Game[];
+  error?: boolean;
+}) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<(typeof CATS)[number]>("TODOS");
 
-  const filtered = GAMES.filter(
+  const filtered = games.filter(
     (g) =>
       (cat === "TODOS" || g.cat === cat) &&
       g.title.toLowerCase().includes(q.toLowerCase()),
@@ -61,11 +68,16 @@ export function Library() {
           >
             <div
               className="pixel"
+              role={error ? "alert" : undefined}
               style={{ fontSize: 14, color: "var(--magenta)", marginBottom: 12 }}
             >
-              NO HAY RESULTADOS
+              {error ? "NO SE PUDO CARGAR EL CATÁLOGO" : "NO HAY RESULTADOS"}
             </div>
-            <div>Intenta otra búsqueda o categoría.</div>
+            <div>
+              {error
+                ? "Inténtalo de nuevo en unos instantes."
+                : "Intenta otra búsqueda o categoría."}
+            </div>
           </div>
         )}
       </div>

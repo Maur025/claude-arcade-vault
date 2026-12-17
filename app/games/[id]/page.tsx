@@ -1,11 +1,17 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { formatPlays } from "@/lib/games";
-import { GAMES, seededScores } from "@/lib/games-legacy";
+import { formatPlays, getGame, getGames } from "@/lib/games";
+import { seededScores } from "@/lib/games-legacy";
 
-export function generateStaticParams() {
-  return GAMES.map(({ id }) => ({ id }));
+export async function generateStaticParams() {
+  try {
+    const games = await getGames();
+    return games.map(({ id }) => ({ id }));
+  } catch {
+    // Sin BD en el build: los segmentos se generan bajo demanda.
+    return [];
+  }
 }
 
 export default function GameDetailPage({ params }: PageProps<"/games/[id]">) {
@@ -37,7 +43,7 @@ async function GameDetail({
   params,
 }: Pick<PageProps<"/games/[id]">, "params">) {
   const { id } = await params;
-  const game = GAMES.find((g) => g.id === id);
+  const game = await getGame(id);
   if (!game) notFound();
 
   const scores = seededScores(id.length * 17 + 3, 10);

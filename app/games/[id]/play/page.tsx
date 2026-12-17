@@ -1,10 +1,16 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { GamePlayer } from "@/components/game-player";
-import { GAMES } from "@/lib/games-legacy";
+import { getGame, getGames } from "@/lib/games";
 
-export function generateStaticParams() {
-  return GAMES.map(({ id }) => ({ id }));
+export async function generateStaticParams() {
+  try {
+    const games = await getGames();
+    return games.map(({ id }) => ({ id }));
+  } catch {
+    // Sin BD en el build: los segmentos se generan bajo demanda.
+    return [];
+  }
 }
 
 export default function GamePlayPage({
@@ -35,7 +41,7 @@ async function GamePlay({
   params,
 }: Pick<PageProps<"/games/[id]/play">, "params">) {
   const { id } = await params;
-  const game = GAMES.find((g) => g.id === id);
+  const game = await getGame(id);
   if (!game) notFound();
 
   return <GamePlayer game={{ id: game.id, title: game.title }} />;
