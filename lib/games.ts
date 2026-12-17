@@ -1,152 +1,130 @@
+import { cacheLife, cacheTag } from "next/cache";
+import { createPublicClient } from "@/lib/supabase/public";
+
 export type GameCategory = "ARCADE" | "PUZZLE" | "SHOOTER" | "VERSUS";
 
 export type Game = {
-  id: string; // slug usado en la URL, p. ej. "bloque-buster"
+  id: string; // slug usado en la URL, p. ej. "asteroids"
   title: string;
   short: string;
   long: string;
   cat: GameCategory;
-  cover: string; // clase CSS, p. ej. "cover-bricks"
+  cover: string; // clase CSS, p. ej. "cover-asteroids"
   color: "cyan" | "magenta" | "yellow" | "green";
-  best: number;
-  plays: string; // ya formateado, p. ej. "12.4K"
+  best: number; // máximo de scores del juego, 0 si no hay
+  plays: number; // número de scores del juego
 };
 
 export type ScoreRow = {
   rank: number;
   name: string;
   score: number;
-  date: string; // "DD/MM/2026"
+  date: string; // "DD/MM/AAAA"
+  gameId: string;
 };
 
-export const GAMES: Game[] = [
-  {
-    id: "bloque-buster",
-    title: "BLOQUE BUSTER",
-    short: "Rebota la pelota y destruye muros de neón.",
-    long: "Pilota una nave-paleta y rebota un núcleo de plasma para pulverizar muros de bloques cromáticos. Cada nivel reorganiza la grilla en patrones imposibles. ¿Hasta dónde llegará tu racha?",
-    cat: "ARCADE",
-    cover: "cover-bricks",
-    color: "cyan",
-    best: 28450,
-    plays: "12.4K",
-  },
-  {
-    id: "caida",
-    title: "CAÍDA",
-    short: "Encaja las piezas antes de que el techo te aplaste.",
-    long: "Piezas geométricas descienden desde la oscuridad. Rótalas, encástralas y limpia líneas para sobrevivir. La velocidad aumenta sin piedad cada 10 líneas.",
-    cat: "PUZZLE",
-    cover: "cover-tetro",
-    color: "magenta",
-    best: 184220,
-    plays: "31.8K",
-  },
-  {
-    id: "serpentina",
-    title: "SERPENTINA",
-    short: "Crece sin morder tu propia cola.",
-    long: "Una serpiente de luz recorre la grilla buscando núcleos magenta. Cada bocado la alarga y la hace más veloz. Un movimiento en falso y se devora a sí misma.",
-    cat: "ARCADE",
-    cover: "cover-snake",
-    color: "green",
-    best: 7820,
-    plays: "9.1K",
-  },
-  {
-    id: "gloton",
-    title: "GLOTÓN",
-    short: "Devora puntos y escapa de los fantasmas.",
-    long: "Un círculo glotón patrulla un laberinto coleccionando puntos luminosos. Cuatro espectros lo persiguen, pero cada cierto tiempo aparece una píldora que invierte los papeles.",
-    cat: "ARCADE",
-    cover: "cover-glot",
-    color: "yellow",
-    best: 96400,
-    plays: "27.2K",
-  },
-  {
-    id: "invasores",
-    title: "INVASORES",
-    short: "Defiende el planeta de filas alienígenas.",
-    long: "Olas de pixeles hostiles descienden formación tras formación. Mueve tu cañón en horizontal y abre fuego con precisión, antes de que toquen la superficie.",
-    cat: "SHOOTER",
-    cover: "cover-invaders",
-    color: "green",
-    best: 54190,
-    plays: "18.0K",
-  },
-  {
-    id: "asteroids",
-    title: "ASTEROIDS",
-    short: "Pulveriza asteroides en gravedad cero.",
-    long: "Tu nave triangular flota en vacío absoluto. Dispara y rota para dividir asteroides en fragmentos cada vez más pequeños. Recoge el disparo triple y activa el escudo para sobrevivir.",
-    cat: "SHOOTER",
-    cover: "cover-asteroids",
-    color: "yellow",
-    best: 41200,
-    plays: "15.6K",
-  },
-  {
-    id: "ranaria",
-    title: "RANARIA",
-    short: "Cruza la autopista de pixeles.",
-    long: "Salta entre carriles de coches a toda velocidad y troncos a la deriva en el río. Llega a los nenúfares antes de que se acabe el tiempo.",
-    cat: "ARCADE",
-    cover: "cover-rana",
-    color: "green",
-    best: 18900,
-    plays: "6.4K",
-  },
-  {
-    id: "duelo-pixel",
-    title: "DUELO PIXEL",
-    short: "Dos paletas. Una pelota. Reflejos máximos.",
-    long: "El duelo más puro: dos paletas verticales se enfrentan por rebotar una pelota luminosa. Modo solitario contra la CPU o partida local a dos jugadores.",
-    cat: "VERSUS",
-    cover: "cover-duelo",
-    color: "cyan",
-    best: 24,
-    plays: "4.2K",
-  },
-];
+type GameRecord = Omit<Game, "best" | "plays">;
 
-export const CATS: ("TODOS" | GameCategory)[] = [
-  "TODOS",
-  "ARCADE",
-  "PUZZLE",
-  "SHOOTER",
-  "VERSUS",
-];
+const GAME_COLUMNS = "id, title, short, long, cat, cover, color";
 
-const PLAYERS = [
-  "PX_KAI", "NEONFOX", "Z3R0COOL", "M00NRYU", "VAULT_07", "GLITCHA",
-  "ATARI_KID", "CYBER_LU", "MAGENTA88", "SCANLINE", "BIT_LORD", "ARKADYA",
-  "DROID_X", "RGB_QUEEN", "PIXEL_DAD", "RETROVIRA", "VECTORX", "JOY_STK",
-];
+// "12400" -> "12.4K". Se formatea al pintar, no al leer.
+export function formatPlays(plays: number): string {
+  if (plays < 1000) return String(plays);
+  return `${(plays / 1000).toFixed(1)}K`;
+}
 
-export function seededScores(seed: number, count = 12): ScoreRow[] {
-  let s = seed;
-  const rand = () => (s = (s * 9301 + 49297) % 233280) / 233280;
-  const used = new Set<string>();
-  const rows: ScoreRow[] = [];
-  for (let i = 0; i < count; i++) {
-    let name: string;
-    do {
-      name = PLAYERS[Math.floor(rand() * PLAYERS.length)];
-    } while (used.has(name) && used.size < PLAYERS.length);
-    used.add(name);
-    const base = Math.floor(50000 + rand() * 250000);
-    const score = base - i * Math.floor(2000 + rand() * 4000);
-    const day = String(1 + Math.floor(rand() * 28)).padStart(2, "0");
-    const mon = String(1 + Math.floor(rand() * 12)).padStart(2, "0");
-    rows.push({
-      rank: i + 1,
-      name,
-      score: Math.max(score, 1000),
-      date: `${day}/${mon}/2026`,
-    });
+function formatDate(iso: string): string {
+  const d = new Date(iso);
+  const dd = String(d.getUTCDate()).padStart(2, "0");
+  const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
+  return `${dd}/${mm}/${d.getUTCFullYear()}`;
+}
+
+async function withStats(
+  supabase: ReturnType<typeof createPublicClient>,
+  record: GameRecord,
+): Promise<Game> {
+  const [bestRes, countRes] = await Promise.all([
+    supabase
+      .from("scores")
+      .select("score")
+      .eq("game_id", record.id)
+      .order("score", { ascending: false })
+      .limit(1),
+    supabase
+      .from("scores")
+      .select("id", { count: "exact", head: true })
+      .eq("game_id", record.id),
+  ]);
+  if (bestRes.error) throw new Error(`scores (best): ${bestRes.error.message}`);
+  if (countRes.error) {
+    throw new Error(`scores (count): ${countRes.error.message}`);
   }
-  return rows
-    .sort((a, b) => b.score - a.score)
-    .map((r, i) => ({ ...r, rank: i + 1 }));
+  return {
+    ...record,
+    best: bestRes.data[0]?.score ?? 0,
+    plays: countRes.count ?? 0,
+  };
+}
+
+export async function getGames(): Promise<Game[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("games", "scores");
+
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from("games")
+    .select(GAME_COLUMNS)
+    .order("created_at", { ascending: true });
+  if (error) throw new Error(`games: ${error.message}`);
+  return Promise.all((data as GameRecord[]).map((g) => withStats(supabase, g)));
+}
+
+export async function getGame(id: string): Promise<Game | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("games", `scores:${id}`);
+
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from("games")
+    .select(GAME_COLUMNS)
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw new Error(`games: ${error.message}`);
+  if (!data) return null;
+  return withStats(supabase, data as GameRecord);
+}
+
+export async function getTopScores({
+  gameId,
+  limit,
+}: {
+  gameId?: string;
+  limit: number;
+}): Promise<ScoreRow[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("scores");
+  if (gameId) cacheTag(`scores:${gameId}`);
+
+  const supabase = createPublicClient();
+  let query = supabase
+    .from("scores")
+    .select("game_id, player_name, score, created_at")
+    .order("score", { ascending: false })
+    .order("created_at", { ascending: true })
+    .limit(limit);
+  if (gameId) query = query.eq("game_id", gameId);
+
+  const { data, error } = await query;
+  if (error) throw new Error(`scores: ${error.message}`);
+  return data.map((row, i) => ({
+    rank: i + 1,
+    name: row.player_name,
+    score: row.score,
+    date: formatDate(row.created_at),
+    gameId: row.game_id,
+  }));
 }

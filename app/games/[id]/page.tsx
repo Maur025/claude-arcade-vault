@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { GAMES, seededScores } from "@/lib/games";
+import { formatPlays } from "@/lib/games";
+import { GAMES, seededScores } from "@/lib/games-legacy";
 
 export function generateStaticParams() {
   return GAMES.map(({ id }) => ({ id }));
@@ -59,7 +60,7 @@ async function GameDetail({
           <div className="stat-strip">
             <div>
               <div className="l">Partidas</div>
-              <div className="v">{game.plays}</div>
+              <div className="v">{formatPlays(game.plays)}</div>
             </div>
             <div>
               <div className="l">Mejor global</div>

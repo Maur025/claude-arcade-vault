@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { GAMES, seededScores } from "@/lib/games";
+import { GAMES, seededScores } from "@/lib/games-legacy";
 
 export function HallOfFame() {
   const [tab, setTab] = useState(GAMES[0].id);

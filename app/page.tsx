@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FeatureIcon, FloatingSilhouettes } from "@/components/home-icons";
 import { Reveal } from "@/components/reveal";
-import { GAMES } from "@/lib/games";
+import { GAMES } from "@/lib/games-legacy";
 import {
   FAQS,
   FEATURES,

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { GamePlayer } from "@/components/game-player";
-import { GAMES } from "@/lib/games";
+import { GAMES } from "@/lib/games-legacy";
 
 export function generateStaticParams() {
   return GAMES.map(({ id }) => ({ id }));
