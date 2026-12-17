@@ -2,12 +2,25 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { GAMES, seededScores } from "@/lib/games";
 
-export function HallOfFame() {
-  const [tab, setTab] = useState(GAMES[0].id);
-  const rows = seededScores(tab.length * 23 + 7, 12);
-  const [first, second, third] = rows;
+import type { Game, ScoreRow } from "@/lib/games";
+
+const GENERAL = "GENERAL";
+
+type Props = {
+  games: Pick<Game, "id" | "title">[];
+  general: ScoreRow[];
+  byGame: Record<string, ScoreRow[]>;
+  error?: boolean;
+};
+
+export function HallOfFame({ games, general, byGame, error = false }: Props) {
+  const [tab, setTab] = useState(GENERAL);
+  const isGeneral = tab === GENERAL;
+  const rows = (isGeneral ? general : byGame[tab]) ?? [];
+  const titles = Object.fromEntries(games.map((g) => [g.id, g.title]));
+  const podium = [rows[0], rows[1], rows[2]];
+  const [first, second, third] = podium;
 
   return (
     <div className="av-hall fade-in">
@@ -19,7 +32,7 @@ export function HallOfFame() {
       </div>
 
       <div className="hall-tabs">
-        {GAMES.map((g) => (
+        {[{ id: GENERAL, title: GENERAL }, ...games].map((g) => (
           <button
             key={g.id}
             type="button"
@@ -31,12 +44,38 @@ export function HallOfFame() {
         ))}
       </div>
 
+      {error && (
+        <div
+          role="alert"
+          style={{ textAlign: "center", padding: 40, color: "var(--magenta)" }}
+        >
+          NO SE PUDIERON CARGAR LAS PUNTUACIONES
+        </div>
+      )}
+
+      {!error && rows.length === 0 && (
+        <div
+          className="pixel"
+          style={{
+            textAlign: "center",
+            padding: "60px 16px",
+            fontSize: 12,
+            color: "var(--ink-faint)",
+            letterSpacing: "0.1em",
+          }}
+        >
+          AÚN SIN PUNTUACIONES
+        </div>
+      )}
+
+      {rows.length > 0 && (
+        <>
       <div className="podium">
         <div className="podium-slot silver">
           <div className="rank-num">02</div>
-          <div className="name">{second.name}</div>
-          <div className="score">{second.score.toLocaleString("es-ES")}</div>
-          <div className="date">{second.date}</div>
+          <div className="name">{second?.name ?? "—"}</div>
+          <div className="score">{second?.score.toLocaleString("es-ES") ?? "—"}</div>
+          <div className="date">{second?.date}</div>
         </div>
         <div className="podium-slot gold">
           <div
@@ -60,32 +99,38 @@ export function HallOfFame() {
         </div>
         <div className="podium-slot bronze">
           <div className="rank-num">03</div>
-          <div className="name">{third.name}</div>
-          <div className="score">{third.score.toLocaleString("es-ES")}</div>
-          <div className="date">{third.date}</div>
+          <div className="name">{third?.name ?? "—"}</div>
+          <div className="score">{third?.score.toLocaleString("es-ES") ?? "—"}</div>
+          <div className="date">{third?.date}</div>
         </div>
       </div>
 
-      <div className="hall-table">
+      <div className={"hall-table" + (isGeneral ? " with-game" : "")}>
         <div className="th">
           <div>RANGO</div>
           <div>JUGADOR</div>
+          {isGeneral && <div>JUEGO</div>}
           <div>PUNTUACIÓN</div>
           <div>FECHA</div>
         </div>
         {rows.map((r, i) => (
           <div
-            key={r.name + i}
+            key={`${r.gameId}-${r.rank}`}
             className={"tr" + (i < 3 ? ` top${i + 1}` : "")}
             style={{ animationDelay: `${i * 50}ms` }}
           >
             <div className="rk">#{String(r.rank).padStart(2, "0")}</div>
             <div className="pl">{r.name}</div>
+            {isGeneral && (
+              <div className="gm">{titles[r.gameId] ?? r.gameId}</div>
+            )}
             <div className="sc">{r.score.toLocaleString("es-ES")}</div>
             <div className="dt">{r.date}</div>
           </div>
         ))}
       </div>
+      </>
+      )}
 
       <div style={{ textAlign: "center", marginTop: 32 }}>
         <Link href="/games" className="btn lg">
